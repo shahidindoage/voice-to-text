@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voice to Text Form</title>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    background:#f5f5f5;
+    margin:0;
+    padding:30px;
+}
+
+.container{
+    max-width:800px;
+    margin:auto;
+    background:#fff;
+    padding:40px;
+    border-radius:10px;
+    box-shadow:0 0 15px rgba(0,0,0,.1);
+}
+
+h2{
+    margin-top:0;
+    color:#333;
+}
+
+.progress-bar{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:40px;
+    counter-reset:step;
+}
+
+.progress-bar li{
+    list-style:none;
+    width:25%;
+    text-align:center;
+    position:relative;
+    color:#999;
+    font-size:14px;
+}
+
+.progress-bar li:before{
+    counter-increment:step;
+    content:counter(step);
+    width:35px;
+    height:35px;
+    line-height:35px;
+    display:block;
+    margin:0 auto 10px;
+    border:2px solid #ddd;
+    border-radius:50%;
+    background:#fff;
+}
+
+.progress-bar li:after{
+    content:'';
+    position:absolute;
+    width:100%;
+    height:2px;
+    background:#ddd;
+    top:17px;
+    left:-50%;
+    z-index:-1;
+}
+
+.progress-bar li:first-child:after{
+    display:none;
+}
+
+.progress-bar li.active{
+    color:#007bff;
+}
+
+.progress-bar li.active:before{
+    border-color:#007bff;
+    background:#007bff;
+    color:#fff;
+}
+
+.progress-bar li.active:after{
+    background:#007bff;
+}
+
+.step{
+    display:none;
+}
+
+.step.active{
+    display:block;
+}
+
+.form-group{
+    margin-bottom:20px;
+}
+
+label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    box-sizing:border-box;
+}
+
+.row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.buttons{
+    display:flex;
+    justify-content:space-between;
+    margin-top:30px;
+}
+
+button{
+    padding:12px 30px;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.prev-btn{
+    background:#6c757d;
+    color:#fff;
+}
+
+.next-btn,
+.submit-btn{
+    background:#007bff;
+    color:#fff;
+}
+
+button:hover{
+    opacity:.9;
+}
+
+@media(max-width:768px){
+    .row{
+        grid-template-columns:1fr;
+    }
+
+    .container{
+        padding:20px;
+    }
+
+    .progress-bar li{
+        font-size:12px;
+    }
+}
+
+.checkbox-group label {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    font-weight: 400;
+    margin-bottom: 0;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    margin: 0;
+    flex-shrink: 0;
+    accent-color: #007bff;
+    cursor: pointer;
+}
+
+.checkbox-group span {
+    line-height: 22px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <ul class="progress-bar">
+        <li class="active">Personal</li>
+        <li>Address</li>
+        <li>Employment</li>
+        <li>Review</li>
+    </ul>
+
+    <form id="multiStepForm">
+
+        <!-- Step 1 -->
+        <div class="step active">
+            <h2>Personal Information</h2>
+
+            <div class="row">
+                <div class="form-group">
+                    <label>First Name *</label>
+                    <input type="text" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Last Name *</label>
+                    <input type="text" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" required>
+                </div>
+            </div>
+
+            <!-- <div class="row">
+                <div class="form-group">
+                    <label>Date of Birth *</label>
+                    <input type="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Gender *</label>
+                    <select required>
+                        <option value="">Select</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+            </div> -->
+
+            <div class="buttons">
+                <div></div>
+                <button type="button" class="next-btn">Next</button>
+            </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step">
+            <h2>Address Information</h2>
+
+            <div class="form-group">
+                <label>Street Address *</label>
+                <input type="text" required>
+            </div>
+
+            <div class="row">
+                <div class="form-group">
+                    <label>City *</label>
+                    <input type="text" required>
+                </div>
+
+                <div class="form-group">
+                    <label>State *</label>
+                    <input type="text" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="form-group">
+                    <label>Zip Code *</label>
+                    <input type="text" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Country *</label>
+                    <select required>
+                        <option value="">Select Country</option>
+                        <option>India</option>
+                        <option>United States</option>
+                        <option>United Kingdom</option>
+                        <option>Canada</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="buttons">
+                <button type="button" class="prev-btn">Previous</button>
+                <button type="button" class="next-btn">Next</button>
+            </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step">
+            <h2>Employment Information</h2>
+
+            <div class="row">
+                <div class="form-group">
+                    <label>Occupation *</label>
+                    <input type="text" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Company Name *</label>
+                    <input type="text" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="form-group">
+                    <label>Experience *</label>
+                    <select required>
+                        <option value="">Select</option>
+                        <option>0-1 Years</option>
+                        <option>2-5 Years</option>
+                        <option>6-10 Years</option>
+                        <option>10+ Years</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Annual Income *</label>
+                    <input type="number" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Professional Summary</label>
+                <textarea rows="5"></textarea>
+            </div>
+
+            <div class="buttons">
+                <button type="button" class="prev-btn">Previous</button>
+                <button type="button" class="next-btn">Next</button>
+            </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step">
+            <h2>Additional Information & Submit</h2>
+
+            <div class="form-group">
+                <label>Why are you filling this form?</label>
+                <textarea rows="4"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Additional Comments</label>
+                <textarea rows="4"></textarea>
+            </div>
+
+           <div class="form-group checkbox-group">
+    <label>
+        <input type="checkbox" required>
+        <span>I agree to the Terms and Conditions *</span>
+    </label>
+</div>
+
+            <div class="buttons">
+                <button type="button" class="prev-btn">Previous</button>
+                <button type="submit" class="submit-btn">Submit</button>
+            </div>
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+const steps = document.querySelectorAll('.step');
+const progress = document.querySelectorAll('.progress-bar li');
+
+let currentStep = 0;
+
+function showStep(step){
+    steps.forEach((item,index)=>{
+        item.classList.toggle('active', index === step);
+    });
+
+    progress.forEach((item,index)=>{
+        item.classList.toggle('active', index <= step);
+    });
+}
+
+document.querySelectorAll('.next-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+
+        const currentInputs = steps[currentStep]
+            .querySelectorAll('input[required], select[required], textarea[required]');
+
+        let valid = true;
+
+        currentInputs.forEach(input=>{
+            if(!input.checkValidity()){
+                input.reportValidity();
+                valid = false;
+            }
+        });
+
+        if(valid && currentStep < steps.length - 1){
+            currentStep++;
+            showStep(currentStep);
+        }
+    });
+});
+
+document.querySelectorAll('.prev-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+        if(currentStep > 0){
+            currentStep--;
+            showStep(currentStep);
+        }
+    });
+});
+
+document.getElementById('multiStepForm')
+.addEventListener('submit', function(e){
+    e.preventDefault();
+    alert('Form submitted successfully!');
+});
+</script>
+
+
+
+
+
+
+
+<div>
+    <style>
+        .voice-wrapper {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .voice-wrapper input,
+        .voice-wrapper textarea,
+        .voice-wrapper select {
+            width: 100%;
+            box-sizing: border-box;
+            padding-right: 40px !important;
+        }
+
+        .voice-mic-btn {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 18px;
+            padding: 5px;
+            z-index: 999;
+            line-height: 1;
+        }
+
+        .voice-mic-btn.listening {
+            color: red;
+        }
+    </style>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const SpeechRecognition =
+                window.SpeechRecognition ||
+                window.webkitSpeechRecognition;
+
+            if (!SpeechRecognition) {
+                console.warn('Voice-to-text is not supported in this browser.');
+                return;
+            }
+
+            document.querySelectorAll(
+                'input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input[type="url"], input[type="search"], textarea, select'
+            ).forEach(function (field) {
+
+                if (field.dataset.voiceEnabled) return;
+                field.dataset.voiceEnabled = 'true';
+
+                const wrapper = document.createElement('div');
+                wrapper.className = 'voice-wrapper';
+
+                field.parentNode.insertBefore(wrapper, field);
+                wrapper.appendChild(field);
+
+                const micBtn = document.createElement('button');
+                micBtn.type = 'button';
+                micBtn.className = 'voice-mic-btn';
+                micBtn.innerHTML = '🎤';
+                micBtn.title = 'Voice to Text';
+
+                wrapper.appendChild(micBtn);
+
+                micBtn.addEventListener('click', function () {
+
+                    const recognition = new SpeechRecognition();
+
+                    recognition.lang = 'en-US';
+                    recognition.interimResults = false;
+                    recognition.maxAlternatives = 1;
+
+                    recognition.start();
+
+                    micBtn.classList.add('listening');
+                    micBtn.innerHTML = '🎙️';
+
+                    recognition.onresult = function (event) {
+
+                        const transcript = event.results[0][0].transcript.trim();
+
+                        console.log('Transcript:', transcript);
+
+                        // Select dropdown
+                        if (field.tagName.toLowerCase() === 'select') {
+
+                            let matched = false;
+
+                            Array.from(field.options).forEach(function (option) {
+
+                                if (
+                                    option.text.toLowerCase() === transcript.toLowerCase() ||
+                                    option.value.toLowerCase() === transcript.toLowerCase()
+                                ) {
+                                    field.value = option.value;
+                                    matched = true;
+                                }
+                            });
+
+                            if (!matched) {
+                                alert('No matching option found: ' + transcript);
+                            }
+                        }
+
+                        // Number field
+                        else if (field.type === 'number') {
+
+                            const numberValue = transcript.replace(/[^0-9.-]/g, '');
+
+                            if (numberValue) {
+                                field.value = numberValue;
+                            }
+                        }
+
+                        // Email field
+                        else if (field.type === 'email') {
+
+                            let email = transcript.toLowerCase().trim();
+
+                            email = email
+                                .replace(/\bat the rate\b/g, '@')
+                                .replace(/\bat\b/g, '@')
+                                .replace(/\bdot\b/g, '.')
+                                .replace(/\bperiod\b/g, '.')
+                                .replace(/\bunderscore\b/g, '_')
+                                .replace(/\bhyphen\b/g, '-')
+                                .replace(/\bdash\b/g, '-')
+                                .replace(/\bminus\b/g, '-')
+                                .replace(/\bplus\b/g, '+')
+                                .replace(/\s+/g, '');
+
+                            field.value = email;
+                        }
+
+                        // Telephone field
+                        else if (field.type === 'tel') {
+
+                            const phone = transcript.replace(/[^0-9+]/g, '');
+
+                            if (phone) {
+                                field.value = phone;
+                            }
+                        }
+
+                        // URL field
+                        else if (field.type === 'url') {
+
+                            let url = transcript.toLowerCase().trim();
+
+                            url = url
+                                .replace(/\bdot\b/g, '.')
+                                .replace(/\s+/g, '');
+
+                            field.value = url;
+                        }
+
+                        // Textarea
+                        else if (field.tagName.toLowerCase() === 'textarea') {
+
+                            field.value += (field.value ? ' ' : '') + transcript;
+                        }
+
+                        // All other text fields
+                        else {
+
+                            field.value = transcript;
+                        }
+
+                        field.dispatchEvent(
+                            new Event('input', { bubbles: true })
+                        );
+
+                        field.dispatchEvent(
+                            new Event('change', { bubbles: true })
+                        );
+
+                        field.focus();
+                    };
+
+                    recognition.onerror = function (event) {
+
+                        console.error(
+                            'Speech recognition error:',
+                            event.error
+                        );
+
+                        micBtn.classList.remove('listening');
+                        micBtn.innerHTML = '🎤';
+                    };
+
+                    recognition.onend = function () {
+
+                        micBtn.classList.remove('listening');
+                        micBtn.innerHTML = '🎤';
+                    };
+                });
+            });
+        });
+    </script>
+</div>
+
+
+
+
+</body>
+</html>
