@@ -478,9 +478,9 @@ document.getElementById('multiStepForm')
                 return;
             }
 
-            document.querySelectorAll(
-                'input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input[type="url"], input[type="search"], textarea, select'
-            ).forEach(function (field) {
+           document.querySelectorAll(
+    'input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input[type="url"], input[type="search"], textarea'
+).forEach(function (field) {
 
                 if (field.dataset.voiceEnabled) return;
                 field.dataset.voiceEnabled = 'true';
